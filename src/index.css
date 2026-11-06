@@ -1,0 +1,353 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+
+@theme {
+  /* Archivo com eixo de largura: títulos um pouco condensados, como letreiro de loja grande. */
+  --font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /*
+    Cores tiradas da marca: o amarelo do logo (#ffd404), o preto do fundo do logo (#18181a),
+    o grafite da fachada e o cinza-claro do piso da loja para as seções claras.
+  */
+  --color-amarelo: #ffd404;
+  --color-amarelo-forte: #f2c200;
+  --color-amarelo-claro: #fff4c2;
+  --color-carvao: #18181a;
+  --color-preto: #101011;
+  --color-grafite: #2a2c30;
+  --color-grafite-claro: #3a3d42;
+  --color-cimento: #f1efea;
+  --color-cimento-2: #e4e1da;
+  --color-giz: #ffffff;
+  --color-texto: #1b1b1d;
+  --color-mudo: #5c5d61;
+  --color-nevoa: #b4b5b9;
+  --color-zap: #25d366;
+  --color-zap-escuro: #128c4a;
+  --color-alerta: #c2410c;
+
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --header-h: 4rem;
+    --gutter: clamp(1rem, 4.5vw, 3rem);
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --header-h: 4.75rem;
+    }
+  }
+
+  html {
+    background: var(--color-cimento);
+    scroll-padding-top: calc(var(--header-h) + 0.5rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-cimento);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-amarelo);
+    color: var(--color-carvao);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amarelo-forte);
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .pular {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 90;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-amarelo);
+    color: var(--color-carvao);
+    font-weight: 700;
+  }
+  .pular:focus {
+    top: 1rem;
+  }
+
+  .contorno {
+    padding-inline: var(--gutter);
+  }
+  .largura {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+  }
+
+  /* ---------- letra ---------- */
+  .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .rotulo::before {
+    content: "";
+    width: 1.5rem;
+    height: 3px;
+    background: var(--color-amarelo);
+  }
+  .titulo {
+    font-weight: 850;
+    font-stretch: 88%;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .titulo-secao {
+    font-size: clamp(2rem, 5.6vw, 3.6rem);
+  }
+  .texto-apoio {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /*
+    ---------- botões de vidro ----------
+    Todo botão é vidro: desfoca e satura o que está atrás (backdrop-filter), tem um brilho na borda
+    de cima e um reflexo suave no canto. A cor de cada variante é uma tinta translúcida sobre o vidro.
+  */
+  .botao {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    backdrop-filter: blur(16px) saturate(1.8);
+    transition:
+      transform 0.2s var(--ease-saida),
+      background 0.25s,
+      color 0.2s,
+      box-shadow 0.25s,
+      filter 0.2s;
+    user-select: none;
+  }
+  .botao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 20% -10%, rgb(255 255 255 / 0.38), transparent 55%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 50%);
+  }
+  .botao:hover {
+    filter: brightness(1.06);
+  }
+  .botao:active {
+    transform: scale(0.97);
+  }
+  .botao-amarelo {
+    color: var(--color-carvao);
+    background: linear-gradient(180deg, rgb(255 228 92 / 0.92), rgb(255 204 0 / 0.84));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      inset 0 -1px 0 rgb(0 0 0 / 0.08),
+      0 0 0 1px rgb(255 255 255 / 0.22),
+      0 12px 30px -14px rgb(255 200 0 / 0.75);
+  }
+  .botao-escuro {
+    color: var(--color-giz);
+    background: linear-gradient(180deg, rgb(52 54 60 / 0.82), rgb(24 24 26 / 0.86));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 10px 28px -16px rgb(0 0 0 / 0.6);
+  }
+  .botao-vazado {
+    color: var(--color-giz);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 0 0 1px rgb(255 255 255 / 0.26),
+      0 10px 30px -16px rgb(0 0 0 / 0.6);
+  }
+  .botao-linha {
+    color: var(--color-carvao);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.55));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 0 0 1px rgb(24 24 26 / 0.14),
+      0 8px 24px -14px rgb(0 0 0 / 0.35);
+  }
+  .botao-zap {
+    color: var(--color-giz);
+    background: linear-gradient(180deg, rgb(37 180 98 / 0.9), rgb(18 140 74 / 0.88));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 10px 26px -14px rgb(18 140 74 / 0.75);
+  }
+  .botao-sm {
+    min-height: 2.6rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+  }
+
+  /*
+    categorias dentro da busca do início: vidro escuro sobre o vídeo, sem contorno, com uma sombra
+    leve no texto para o nome ler bem; amarelo quando aberta
+  */
+  .chip-vidro {
+    position: relative;
+    flex: none;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--color-giz);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+    cursor: pointer;
+    background: linear-gradient(180deg, rgb(20 20 22 / 0.42), rgb(20 20 22 / 0.58));
+    box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: blur(14px) saturate(1.7);
+    backdrop-filter: blur(14px) saturate(1.7);
+    transition:
+      background 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s var(--ease-saida);
+  }
+  .chip-vidro:hover {
+    background: linear-gradient(180deg, rgb(20 20 22 / 0.58), rgb(20 20 22 / 0.72));
+  }
+  .chip-vidro:active {
+    transform: scale(0.96);
+  }
+  .chip-vidro[aria-pressed="true"] {
+    color: var(--color-carvao);
+    text-shadow: none;
+    background: linear-gradient(180deg, rgb(255 228 92 / 0.95), rgb(255 204 0 / 0.88));
+    box-shadow: 0 8px 22px -12px rgb(255 200 0 / 0.8);
+  }
+
+  /* o "Orçamento" dentro dos cartões (o cartão inteiro é o botão) */
+  .pilula-zap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-giz);
+    background: linear-gradient(180deg, rgb(37 180 98 / 0.92), rgb(18 140 74 / 0.9));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+
+  /* campos do formulário */
+  .campo {
+    display: block;
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.6rem;
+    background: var(--color-giz);
+    border: 1.5px solid var(--color-cimento-2);
+    font-size: 1rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--color-carvao);
+    box-shadow: 0 0 0 3px rgb(255 212 4 / 0.6);
+  }
+  .campo[aria-invalid="true"] {
+    border-color: var(--color-alerta);
+  }
+
+  .rolagem-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rolagem-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* entrada das seções (só com JS: a versão pré-renderizada aparece inteira) */
+  .js .revela {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.9s var(--ease-saida);
+  }
+  .js .revela.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .revela {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .botao {
+    transition: none;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.cache
+fontes
+*.log
+.env
+.env.local
+
+# configuração local da máquina
+.npmrc
+.claude/

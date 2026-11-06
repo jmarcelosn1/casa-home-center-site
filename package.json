@@ -1,0 +1,41 @@
+{
+  "name": "casa-home-center-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Site da Casa Home Center (Miranda do Norte e Itapecuru-Mirim, MA): materiais de construção, reforma e decoração.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .cache/ssr && node tools/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tools --error-on-warnings",
+    "format": "biome check src tools --write",
+    "images": "node tools/build-images.mjs",
+    "video": "node tools/build-video.mjs",
+    "check": "npm run lint && npm run build && node tools/check-secrets.mjs",
+    "security": "npm audit --audit-level=high && node tools/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.0",
+    "clsx": "^2.1.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2"
+  }
+}
