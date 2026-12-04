@@ -1,65 +1,43 @@
-# Casa Home Center — site de apresentação
+# Casa Home Center — Website
 
-Site de uma página da Casa Home Center (Itapecuru-Mirim e Miranda do Norte, MA), feito para apresentar
-a marca e a loja ao dono. Não mostra produtos, preços nem estoque: apresenta as nove categorias, a Fábrica
-de Cores, as duas lojas e leva todo contato para o WhatsApp da loja, (98) 98120-0074, com a mensagem já
-escrita.
+> Single-page website for **Casa Home Center**, a building-materials, renovation and home-décor store with two locations in Maranhão, Brazil (Itapecuru-Mirim and Miranda do Norte).
 
-## Comandos
+**Live:** https://a-casa-home-center.netlify.app · 🇧🇷 [Leia em português](README.pt-BR.md)
+
+The site content is in Brazilian Portuguese, since it serves local customers. All contact flows go to the store's WhatsApp with a pre-written message.
+
+## Highlights
+
+- **Search with categories built in** — nine categories with photo subcategories; typing also searches floor tiles and paint colors.
+- **Voice search** — uses the browser's Speech Recognition API (pt-BR), live transcript while speaking.
+- **Paint color tester** — the full Coral and Iquine palettes (name + code); the chosen color is painted on a wall of an SVG room. Build a palette of up to four colors and send it via WhatsApp.
+- **Floor tile simulator** — renders tiles in perspective with procedurally generated textures (per-tile tone variation, beveled grout, window light and reflections by finish). Calculates pieces needed with a 10% margin.
+- **Stock admin panel** — `/admin`, protected by a secret password (environment variable), constant-time comparison, rate limiting and IP lockout after 5 failed attempts.
+- **Pre-rendered HTML** — text is visible before JavaScript loads; strict Content Security Policy in production.
+
+## Tech stack
+
+React · TypeScript · Vite · Tailwind CSS 4 · shadcn/ui structure · GSAP · Biome · Netlify / Cloudflare Pages Functions + KV
+
+## Getting started
 
 ```bash
 npm install
-npm run dev        # http://localhost:5197
-npm run check      # lint + tipos + build com pré-render + procura de segredos
-npm run security   # auditoria dos pacotes + procura de segredos
-npm run preview    # serve o dist/ em http://localhost:4197
-npm run images     # refaz public/img a partir de fontes/ (fora do git)
-npm run video      # refaz o vídeo do início a partir de fontes/videos/ (precisa do ffmpeg)
+cp .env.example .env   # optional: analytics / webhook settings
+npm run dev            # http://localhost:5197
 ```
 
-## Como é feito
+| Script | What it does |
+|---|---|
+| `npm run check` | Lint + type-check + pre-rendered build + secret scan |
+| `npm run security` | `npm audit` + secret scan |
+| `npm run preview` | Serves `dist/` at http://localhost:4197 |
+| `npm run cores` | Re-downloads the Coral and Iquine palettes |
 
-- Vite + React + TypeScript + Tailwind 4, na estrutura do shadcn (`components.json`, `src/components/ui`).
-- O build pré-renderiza o HTML (`tools/prerender.mjs`): o texto aparece antes do JavaScript. A política de
-  segurança (CSP) entra só no build (`vite.config.ts`); libera o CDN do Unsplash para as fotos genéricas e
-  Google/Meta/webhook só se estiverem no `.env`.
-- **Início** (`src/components/ui/halftone-flow-hero.tsx`): o HalftoneFlowHero adaptado, com o vídeo da loja em
-  retícula nas cores originais (o passeio por dentro roda 1,35× mais devagar, `LENTO` em `tools/build-video.mjs`).
-- **Busca com as categorias dentro** (`src/components/Explorar.tsx`): as nove categorias ficam logo abaixo da
-  barra. Tocar numa abre as subcategorias com foto; digitar procura nelas. Cada cartão abre o WhatsApp pedindo
-  orçamento daquele item. Categorias, subcategorias, fotos e palavras da busca: `src/data/categorias.ts`.
-- **Fotos das subcategorias**: as da loja (vasos, torneiras, pendentes, piscina) saem de `fontes/fotos/` pelo
-  `npm run images`; as outras são genéricas do Unsplash (licença livre), servidas pelo CDN deles. Para trocar
-  por foto da loja, mude `{ unsplash }` para `{ local }` e ponha o recorte em `tools/build-images.mjs`.
-- **Fábrica de Cores** (`src/components/Cores.tsx`): "2.000 cores" em destaque, a foto das máquinas, um
-  provador de cor (a parede de uma sala desenhada em SVG muda com a cor escolhida, `Sala.tsx`) e a foto
-  vermelha do thinner chamando para o material de pintura.
-- **Vidro**: a barra de busca e todos os botões são de vidro em CSS (`backdrop-filter` com brilho na borda).
-  O pacote `expo-glass-effect` não foi instalado: ele só funciona em app React Native no iOS; num site não
-  desenha nada.
-- **Banner depois do início** (`src/components/Banner.tsx`): aparece quando existir
-  `fontes/fotos/banner.png` (ou .jpg/.webp) e rodar `npm run images`.
-- **Lojas** (`src/data/lojas.ts`): Itapecuru-Mirim com um quadro do vídeo de entrada; Miranda do Norte com a
-  foto da fachada. "Sobre nós" fica na mesma seção.
-- Letra Archivo (eixo de largura), cores do logo: amarelo `#ffd404` e carvão `#18181a`. Nenhuma foto se repete.
+## Security
 
-## Antes de publicar (o que a loja precisa mandar)
+No secrets are committed. Credentials live in environment variables / platform secrets (see `.env.example`), and `tools/check-secrets.mjs` blocks the build if anything that looks like a key reaches the client bundle.
 
-- **Endereço, bairro, CEP e horário** de cada loja em `src/data/lojas.ts`. Com o endereço preenchido, o cartão
-  ganha o mapa embutido e a rota fica exata. Repetir os dados no JSON-LD do `index.html`.
-- **Domínio**: pôr `canonical`, `og:url` e `og:image` com endereço completo no `index.html` e o `Sitemap:` no
-  `public/robots.txt`.
-- Conferir com a loja as subcategorias de cada categoria (`subs` em `src/data/categorias.ts`).
-- O arquivo do banner (`fontes/fotos/banner.png`).
-- Trocar as fotos genéricas por fotos da loja, quando houver.
+## Author
 
-## Integrações (prontas, desligadas)
-
-Copie `.env.example` para `.env`, preencha e rode o build de novo:
-
-- `VITE_GA_ID` — Google Analytics 4 (eventos: `clique_whatsapp`, `search`, `ver_categoria`, `generate_lead`).
-- `VITE_META_PIXEL_ID` — Meta Pixel (`PageView`, `Contact`, `Search`, `ViewContent`, `Lead`).
-- `VITE_LEADS_WEBHOOK` — recebe cada pedido de orçamento em JSON (planilha via Apps Script, n8n, Make,
-  Zapier, CRM), com a origem da visita (`utm_*`, `gclid`, `fbclid`) para medir as campanhas.
-- Instagram ao vivo: `src/components/Instagram.tsx` explica como trocar a grade fixa por um feed (o token
-  fica no servidor, nunca no site).
+Built by [João Marcelo](https://github.com/jmarcelosn1).

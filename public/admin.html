@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Painel da loja · Casa Home Center</title>
+    <link rel="icon" href="/favicon-32.png" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/img/logo-lateral-150.webp" alt="Casa Home Center" width="134" height="40" />
+      <h1>Painel da loja</h1>
+      <button id="sair" type="button" class="secundario" hidden>Sair</button>
+    </header>
+
+    <main>
+      <section id="entrar" class="cartao">
+        <h2>Entrar</h2>
+        <p>Digite a senha do painel para marcar os pisos que a loja tem em estoque.</p>
+        <label for="nome">Seu nome <small>(aparece no registro de atividades)</small></label>
+        <input id="nome" maxlength="30" autocomplete="name" placeholder="Ex.: João" />
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" />
+        <button id="botao-entrar" type="button">Entrar</button>
+        <p id="erro-entrar" class="erro" role="alert"></p>
+      </section>
+
+      <section id="painel" hidden>
+        <!-- as abas do painel: cada uma mostra uma parte (a escolhida fica em amarelo) -->
+        <nav class="abas" aria-label="Partes do painel">
+          <button type="button" data-aba="aba-estoque" aria-pressed="true">Estoque de pisos</button>
+          <button type="button" data-aba="pecas-loja" aria-pressed="false">Peças da loja</button>
+          <button type="button" data-aba="cores-loja" aria-pressed="false">Cores de tinta</button>
+          <button type="button" data-aba="aba-lojas" aria-pressed="false">Aberta / Fechada</button>
+          <button type="button" data-aba="registro" aria-pressed="false">Registro</button>
+        </nav>
+
+        <!-- as peças que não estão no site do fabricante: a loja cadastra aqui, com foto -->
+        <section id="pecas-loja" class="bloco-pecas aba" hidden>
+          <div class="bloco-cabeca">
+            <h2>Peças cadastradas pela loja</h2>
+            <button id="nova-peca" type="button">+ Cadastrar peça</button>
+          </div>
+          <p class="ajuda">
+            Para peças que não estão no site do fabricante. Elas aparecem no site como as outras: na lista de
+            pisos, em 3D, na foto ampliada, na busca e no estoque.
+          </p>
+          <ul id="lista-pecas"></ul>
+
+          <form id="form-peca" class="form-peca" hidden>
+            <h3 id="form-titulo">Cadastrar peça</h3>
+            <label for="p-nome">Nome ou código da peça *</label>
+            <input id="p-nome" maxlength="60" autocomplete="off" placeholder="Ex.: 32HDA39" required />
+            <div class="duas">
+              <div>
+                <label for="p-tipo">Tipo *</label>
+                <select id="p-tipo">
+                  <option value="porcelanato">Porcelanato</option>
+                  <option value="piso">Piso</option>
+                  <option value="revestimento">Revestimento</option>
+                </select>
+              </div>
+              <div>
+                <label for="p-acabamento">Acabamento *</label>
+                <select id="p-acabamento">
+                  <option value="polido">Polido</option>
+                  <option value="brilhante">Brilhante</option>
+                  <option value="acetinado">Acetinado</option>
+                  <option value="natural">Natural</option>
+                  <option value="granilhado">Granilhado</option>
+                </select>
+              </div>
+            </div>
+            <label for="p-a">Tamanho em centímetros *</label>
+            <div class="tamanho">
+              <input id="p-a" type="number" inputmode="numeric" min="5" max="300" placeholder="32" aria-label="Largura em centímetros" />
+              <span aria-hidden="true">×</span>
+              <input id="p-b" type="number" inputmode="numeric" min="5" max="300" placeholder="62" aria-label="Comprimento em centímetros" />
+            </div>
+            <div class="duas">
+              <div>
+                <label for="p-estilo">Estilo</label>
+                <select id="p-estilo">
+                  <option value="liso">Liso</option>
+                  <option value="marmore">Mármore</option>
+                  <option value="madeira">Madeira</option>
+                  <option value="cimento">Cimento</option>
+                  <option value="pedra">Pedra</option>
+                </select>
+              </div>
+              <div>
+                <label for="p-colecao">Coleção (opcional)</label>
+                <input id="p-colecao" maxlength="40" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="fotos">
+              <div class="foto-campo">
+                <label for="p-foto">Foto da peça *</label>
+                <p class="ajuda">De frente, de cima, com a peça inteira e boa luz. Pode tirar na hora.</p>
+                <img id="p-foto-ver" class="foto-ver" alt="" hidden />
+                <input id="p-foto" type="file" accept="image/*" />
+              </div>
+              <div class="foto-campo">
+                <label for="p-ambiente">Foto no ambiente (opcional)</label>
+                <p class="ajuda">A peça instalada num cômodo, se tiver.</p>
+                <img id="p-ambiente-ver" class="foto-ver" alt="" hidden />
+                <input id="p-ambiente" type="file" accept="image/*" />
+                <label class="marcar" id="p-tirar-ambiente-linha" hidden>
+                  <input id="p-tirar-ambiente" type="checkbox" /> Tirar a foto do ambiente
+                </label>
+              </div>
+            </div>
+
+            <label class="marcar"><input id="p-estoque" type="checkbox" checked /> Tem em estoque</label>
+            <div class="acoes">
+              <button id="p-salvar" type="submit">Salvar peça</button>
+              <button id="p-cancelar" type="button" class="secundario">Cancelar</button>
+            </div>
+            <p id="p-aviso" role="status"></p>
+          </form>
+        </section>
+
+        <!-- cores de tinta: retirar do site as que a loja não trabalha e adicionar as que faltam -->
+        <section id="cores-loja" class="bloco-pecas bloco-cores aba" hidden>
+          <div class="bloco-cabeca">
+            <h2>Cores de tinta</h2>
+            <button id="nova-cor" type="button">+ Adicionar cor</button>
+          </div>
+          <p class="ajuda">
+            Retire do site as cores que a loja não trabalha e adicione as que faltam no catálogo da Coral e da
+            Iquine. Muda na hora no provador de tintas, na busca e nas combinações.
+          </p>
+          <p id="cores-aviso" role="status"></p>
+
+          <form id="form-cor" class="form-peca" hidden>
+            <h3>Adicionar cor</h3>
+            <div class="duas">
+              <div>
+                <label for="c-marca">Marca *</label>
+                <select id="c-marca">
+                  <option value="coral">Coral</option>
+                  <option value="iquine">Iquine</option>
+                </select>
+              </div>
+              <div>
+                <label for="c-familia">Família *</label>
+                <select id="c-familia">
+                  <option value="brancos">Brancos</option>
+                  <option value="cinzas">Cinzas</option>
+                  <option value="beges">Beges</option>
+                  <option value="amarelos">Amarelos</option>
+                  <option value="laranjas">Laranjas</option>
+                  <option value="vermelhos">Vermelhos</option>
+                  <option value="violetas">Violetas</option>
+                  <option value="azuis">Azuis</option>
+                  <option value="verdes">Verdes</option>
+                </select>
+              </div>
+            </div>
+            <label for="c-nome">Nome da cor *</label>
+            <input id="c-nome" maxlength="40" autocomplete="off" placeholder="Ex.: Azul Sereno" />
+            <div class="duas">
+              <div>
+                <label for="c-codigo">Código (opcional)</label>
+                <input id="c-codigo" maxlength="12" autocomplete="off" />
+              </div>
+              <div>
+                <label for="c-hex">Cor *</label>
+                <div class="escolher-cor">
+                  <input id="c-hex" type="color" value="#cccccc" />
+                  <input id="c-hex-texto" maxlength="7" value="#CCCCCC" autocomplete="off" aria-label="Código da cor (ex.: #A1B2C3)" />
+                </div>
+              </div>
+            </div>
+            <p class="ajuda">Dica: o código da cor (#…) aparece no site da Coral ou da Iquine, na página da cor.</p>
+            <div class="acoes">
+              <button id="c-salvar" type="submit">Adicionar cor</button>
+              <button id="c-cancelar" type="button" class="secundario">Cancelar</button>
+            </div>
+          </form>
+
+          <h3 class="sub">Adicionadas pela loja <span id="conta-extras"></span></h3>
+          <ul id="lista-extras" class="lista-cores"></ul>
+
+          <h3 class="sub">Retirar uma cor do site</h3>
+          <div class="barra">
+            <input id="busca-cor" type="search" placeholder="Buscar cor por nome ou código" autocomplete="off" />
+            <select id="marca-cor">
+              <option value="">Coral e Iquine</option>
+              <option value="coral">Coral</option>
+              <option value="iquine">Iquine</option>
+            </select>
+          </div>
+          <ul id="resultado-cores" class="lista-cores"></ul>
+
+          <h3 class="sub">Retiradas do site <span id="conta-ocultas"></span></h3>
+          <ul id="lista-ocultas" class="lista-cores"></ul>
+        </section>
+
+        <section id="aba-estoque" class="aba">
+        <h2 class="titulo-aba">Estoque de pisos</h2>
+        <p class="ajuda">Marque os pisos que a loja tem. No site eles aparecem primeiro, como "Em estoque"; os outros ficam como "Para pedido".</p>
+        <div class="barra">
+          <input id="busca" type="search" placeholder="Buscar por nome, código ou tamanho" />
+          <select id="tipo">
+            <option value="">Todos os tipos</option>
+            <option value="porcelanato">Porcelanato</option>
+            <option value="piso">Piso</option>
+            <option value="revestimento">Revestimento</option>
+          </select>
+          <select id="mostrar">
+            <option value="">Todos</option>
+            <option value="sim">Só em estoque</option>
+            <option value="nao">Só para pedido</option>
+          </select>
+        </div>
+        <div class="barra resumo">
+          <span id="contagem"></span>
+          <button id="marcar-todos" type="button" class="secundario">Marcar os da lista</button>
+          <button id="desmarcar-todos" type="button" class="secundario">Desmarcar os da lista</button>
+          <button id="salvar" type="button">Salvar estoque</button>
+        </div>
+        <p id="aviso" role="status"></p>
+        <ul id="lista"></ul>
+
+        <section id="historico" class="cartao historico" hidden>
+          <h2>Últimos salvamentos</h2>
+          <ul id="historico-lista"></ul>
+          <button id="desfazer" type="button" class="secundario">Desfazer o último salvamento</button>
+        </section>
+        </section>
+
+        <!-- o aviso "Aberta / Fechada" de cada loja no site: pelo horário (o normal) ou fixo -->
+        <section id="aba-lojas" class="aba" hidden>
+          <h2 class="titulo-aba">Aberta / Fechada</h2>
+          <p class="ajuda">
+            O aviso que aparece em cada loja no site. O normal é <strong>Pelo horário</strong>. Use
+            <strong>Fechada</strong> num feriado ou quando fechar mais cedo, e <strong>Aberta</strong> quando abrir
+            fora do horário. Depois, volte para <strong>Pelo horário</strong>. Muda no site na hora.
+          </p>
+          <p id="lojas-aviso" role="status"></p>
+          <ul id="lista-lojas" class="lista-lojas"></ul>
+        </section>
+
+        <!-- o registro do painel: quem entrou, senhas erradas, bloqueios e tudo que foi mudado -->
+        <section id="registro" class="cartao registro aba" hidden>
+          <div class="bloco-cabeca">
+            <h2>Registro de atividades</h2>
+            <button id="registro-atualizar" type="button" class="secundario">Atualizar</button>
+          </div>
+          <p class="ajuda">
+            Quem entrou, senhas erradas, bloqueios e tudo que foi mudado, com data, cidade e aparelho. O endereço
+            (IP) aparece com o fim escondido. Guarda as últimas 300 atividades.
+          </p>
+          <ul id="registro-lista"></ul>
+          <button id="registro-mais" type="button" class="secundario" hidden>Ver mais</button>
+        </section>
+      </section>
+    </main>
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

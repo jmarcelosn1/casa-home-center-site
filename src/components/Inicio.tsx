@@ -1,15 +1,17 @@
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CATEGORIA, type CategoriaId } from "@/data/categorias";
-import { busca } from "@/lib/busca";
+import { busca, buscaAtalhos, buscaCores, buscaPisos } from "@/lib/busca";
+import { carregarCores } from "@/lib/catalogo";
 import { abrirWhatsApp, MENSAGEM } from "@/lib/contato";
+import { carregarEstoque } from "@/lib/estoque";
 import { rastrear } from "@/lib/rastreio";
 import { irPara } from "@/lib/revelar";
+import { BotaoVoz } from "./BotaoVoz";
 import { Explorar } from "./Explorar";
-import { IconeWhatsApp } from "./Icones";
 import HalftoneFlowHero from "./ui/halftone-flow-hero";
 
 // Exemplos que a barra digita sozinha: o que as pessoas procuram numa obra.
-const EXEMPLOS = ["porcelanato", "tinta para parede", "torneira gourmet", "fios e cabos", "carrinho de mão"];
+const EXEMPLOS = ["porcelanato", "tinta para parede", "torneira gourmet", "fios e cabos", "chuveiro"];
 
 type Props = {
   q: string;
@@ -19,11 +21,30 @@ type Props = {
 };
 
 export function Inicio({ q, setQ, cat, setCat }: Props) {
+  const [ouvindo, setOuvindo] = useState(false);
   // com uma categoria aberta, a barra digita o que tem dentro dela
   const exemplos = useMemo(
     () => (cat ? CATEGORIA[cat].subs.map((s) => s.nome.toLowerCase()) : EXEMPLOS),
     [cat],
   );
+
+  /** Procura nos produtos, nos pisos e nas cores; sem nada, pergunta no WhatsApp. */
+  const buscar = useCallback(
+    async (texto: string) => {
+      setQ(texto);
+      const catalogo = await carregarCores().catch(() => null);
+      const total =
+        busca(texto, cat).length +
+        (!cat || cat === "porcelanatos" ? buscaPisos(texto, await carregarEstoque()).total : 0) +
+        (!cat ? buscaAtalhos(texto).length : 0) +
+        (!cat || cat === "tintas" ? buscaCores(texto, catalogo).total : 0);
+      rastrear("busca", { termo: texto, resultados: total });
+      if (total) requestAnimationFrame(() => irPara("resultados"));
+      else abrirWhatsApp(MENSAGEM.busca(texto), "busca_sem_resultado");
+    },
+    [cat, setQ],
+  );
+
   return (
     <HalftoneFlowHero
       id="inicio"
@@ -34,20 +55,18 @@ export function Inicio({ q, setQ, cat, setCat }: Props) {
       prompts={exemplos}
       value={q}
       onValueChange={setQ}
-      placeholderLabel={cat ? `Em ${CATEGORIA[cat].curto}:` : "Procure:"}
+      placeholderLabel={ouvindo ? "Ouvindo…" : cat ? `Em ${CATEGORIA[cat].curto}:` : "Procure:"}
       searchLabel="Buscar"
       inputLabel={cat ? `Buscar em ${CATEGORIA[cat].nome}` : "O que você procura para sua obra?"}
-      videoSrc="/video/loja-960.mp4"
-      poster="/video/loja-poster.webp"
+      // os vídeos originais da loja (fachada e passeio por dentro): 1280×720 no computador e, no
+      // celular, o recorte em pé do meio do vídeo em resolução cheia (é só essa faixa que aparece)
+      videoSrc="/video/loja-1280.mp4"
+      videoSrcMobile="/video/loja-movel.mp4"
+      poster="/video/loja-poster-1280.webp"
       videoColors="original"
       dotSize={6}
-      onSubmit={(texto) => {
-        const achou = busca(texto, cat);
-        rastrear("busca", { termo: texto, resultados: achou.length });
-        if (!q.trim()) setQ(texto);
-        if (achou.length) requestAnimationFrame(() => irPara("resultados"));
-        else abrirWhatsApp(MENSAGEM.busca(texto), "busca_sem_resultado");
-      }}
+      onSubmit={buscar}
+      searchAddon={<BotaoVoz onParcial={setQ} onFinal={buscar} onOuvindo={setOuvindo} />}
       belowSearch={
         <Explorar
           q={q}
@@ -63,19 +82,9 @@ export function Inicio({ q, setQ, cat, setCat }: Props) {
         />
       }
       actions={
-        <>
-          <button
-            type="button"
-            className="botao botao-amarelo"
-            onClick={() => abrirWhatsApp(MENSAGEM.vendedor, "inicio")}
-          >
-            <IconeWhatsApp tamanho={20} />
-            Fale com um vendedor
-          </button>
-          <button type="button" className="botao botao-vazado" onClick={() => irPara("lojas")}>
-            Conheça nossas lojas
-          </button>
-        </>
+        <button type="button" className="botao botao-amarelo" onClick={() => irPara("lojas")}>
+          Conheça nossas lojas
+        </button>
       }
     />
   );

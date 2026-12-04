@@ -36,11 +36,50 @@ export function IconeSeta(p: P) {
   );
 }
 
+/** Um "v" de abrir para baixo (gire 180° para fechar). */
+export function IconeChevron(p: P) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" {...base(p)}>
+      <path d="M4 6.2 8 10l4-3.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Um alfinete: deixar algo preso na tela. */
+export function IconeFixar(p: P) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" {...base(p)}>
+      <path
+        d="M9.6 1.9 14.1 6.4M12 4 8.8 7.2l-3.4-.5L4.2 7.9l3.9 3.9 1.2-1.2-.5-3.4M6.1 9.9 2.2 13.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function IconeLupa(p: P) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" {...base(p)}>
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4.5 4.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconeMicrofone(p: P) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...base(p)}
+    >
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
     </svg>
   );
 }
@@ -103,6 +142,60 @@ export function IconePlay(p: P) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...base(p)}>
       <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+    </svg>
+  );
+}
+
+/* ícones finos no estilo do iOS (traço 1.75, pontas redondas), para os ângulos e a foto ampliada */
+const fino = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+export function IconeAmpliar(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...fino} {...base(p)}>
+      <path d="M14.5 4H20v5.5M9.5 20H4v-5.5M20 4l-6.2 6.2M4 20l6.2-6.2" />
+    </svg>
+  );
+}
+
+export function IconeCubo(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...fino} {...base(p)}>
+      <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </svg>
+  );
+}
+
+export function IconeDeCima(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...fino} {...base(p)}>
+      <rect x="4" y="4" width="16" height="16" rx="2.5" />
+      <path d="M12 4v16M4 12h16" opacity=".55" />
+    </svg>
+  );
+}
+
+export function IconeRasante(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...fino} {...base(p)}>
+      <path d="M6.5 14h11L21 19H3l3.5-5Z" />
+      <circle cx="12" cy="7.5" r="2.2" />
+      <path d="M12 9.7v2" opacity=".55" />
+    </svg>
+  );
+}
+
+export function IconeGirar(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...fino} {...base(p)}>
+      <path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5" />
+      <path d="M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5" />
     </svg>
   );
 }

@@ -1,0 +1,513 @@
+:root {
+  --amarelo: #ffd404;
+  --carvao: #18181a;
+  --grafite: #2a2c30;
+  --giz: #fff;
+  --nevoa: #b4b5b9;
+  --zap: #25d366;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--giz);
+  background: var(--carvao);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  background: #101011;
+  border-bottom: 3px solid var(--amarelo);
+}
+header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem) 4rem;
+}
+.cartao {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--grafite);
+}
+.cartao h2 {
+  margin-top: 0;
+}
+label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #44464c;
+  border-radius: 0.6rem;
+  background: var(--carvao);
+  color: var(--giz);
+  font: inherit;
+}
+button {
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--carvao);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secundario {
+  background: transparent;
+  color: var(--giz);
+  box-shadow: inset 0 0 0 1px #55575d;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.erro {
+  color: #ff8a7a;
+}
+.barra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+@media (min-width: 720px) {
+  .barra {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .barra.resumo {
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+  }
+}
+.resumo button {
+  margin-top: 0;
+}
+#contagem {
+  color: var(--nevoa);
+}
+#aviso {
+  min-height: 1.4em;
+  color: var(--zap);
+  font-weight: 600;
+}
+#lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#lista label {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  background: var(--grafite);
+  font-weight: 400;
+  cursor: pointer;
+}
+#lista label.sim {
+  box-shadow: inset 0 0 0 2px var(--zap);
+}
+#lista img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+#lista input {
+  width: 1.3rem;
+  min-height: 1.3rem;
+  flex: none;
+  accent-color: var(--zap);
+}
+#lista strong {
+  display: block;
+  font-size: 0.9rem;
+}
+#lista small {
+  color: var(--nevoa);
+}
+
+/* os últimos salvamentos, com o desfazer */
+.historico {
+  margin-top: 2rem;
+}
+.historico ul {
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+.historico strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* as peças cadastradas pela loja e o formulário (admin.js) */
+.bloco-pecas {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--grafite);
+}
+.bloco-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.bloco-cabeca h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.bloco-cabeca button {
+  margin-top: 0;
+}
+.ajuda {
+  margin: 0.35rem 0 0;
+  color: var(--nevoa);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+#lista-pecas {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#lista-pecas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--carvao);
+}
+#lista-pecas img {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+#lista-pecas .info {
+  flex: 1 1 calc(100% - 4.5rem);
+  min-width: 0;
+}
+/* no celular os botões descem para a linha de baixo, e o nome fica inteiro */
+#lista-pecas li button {
+  flex: 1 1 0;
+}
+@media (min-width: 560px) {
+  #lista-pecas .info {
+    flex: 1 1 0;
+  }
+  #lista-pecas li button {
+    flex: none;
+  }
+}
+#lista-pecas strong {
+  display: block;
+}
+#lista-pecas small {
+  color: var(--nevoa);
+}
+#lista-pecas button {
+  margin-top: 0;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.9rem;
+}
+.form-peca {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #44464c;
+}
+.form-peca h3 {
+  margin: 0;
+}
+.duas {
+  display: grid;
+  gap: 0 0.75rem;
+}
+@media (min-width: 560px) {
+  .duas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tamanho {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 20rem;
+}
+.fotos {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+@media (min-width: 720px) {
+  .fotos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.foto-ver {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 1;
+  margin: 0.6rem 0;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  background: var(--carvao);
+}
+.foto-campo input[type="file"] {
+  padding: 0.6rem;
+}
+label.marcar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+label.marcar input {
+  width: 1.3rem;
+  min-height: 1.3rem;
+  accent-color: var(--amarelo);
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* registro de atividades: uma linha por acontecimento; senha errada e bloqueio em destaque */
+.registro {
+  margin-top: 2rem;
+}
+.registro ul {
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+.registro li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--carvao);
+  overflow-wrap: anywhere;
+}
+.registro li.alerta {
+  box-shadow: inset 3px 0 0 #ff6b5e;
+}
+.registro li.alerta span {
+  color: #ffb3ab;
+}
+.registro strong {
+  font-variant-numeric: tabular-nums;
+}
+.registro small {
+  color: var(--nevoa);
+}
+label small {
+  color: var(--nevoa);
+  font-weight: 400;
+}
+
+/* cores de tinta: listas com a amostra da cor, o nome e um botão */
+.bloco-cores {
+  margin-top: 1.5rem;
+}
+.bloco-cores h3.sub {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+.bloco-cores h3.sub span {
+  color: var(--nevoa);
+  font-weight: 400;
+}
+#cores-aviso:empty {
+  display: none;
+}
+.lista-cores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+/* amostra, nome e botão na mesma linha; se o nome não couber, o botão desce para a linha de baixo */
+.lista-cores li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
+  background: var(--carvao);
+}
+.lista-cores li.vazio {
+  display: block;
+  color: var(--nevoa);
+  font-size: 0.875rem;
+}
+.lista-cores li > span:nth-child(2) {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.lista-cores .amostra {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.4rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+.lista-cores strong {
+  display: block;
+}
+.lista-cores small {
+  color: var(--nevoa);
+}
+.lista-cores strong,
+.lista-cores small {
+  overflow-wrap: anywhere;
+}
+.lista-cores button {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+.escolher-cor {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.escolher-cor input[type="color"] {
+  width: 3rem;
+  height: 2.6rem;
+  padding: 0.15rem;
+  border-radius: 0.4rem;
+  flex: none;
+}
+
+/* abas do painel: ficam presas no topo ao rolar; a aberta fica em amarelo */
+.abas {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: -0.5rem 0 1.25rem;
+  padding: 0.6rem 0;
+  background: var(--carvao);
+}
+.abas button {
+  margin-top: 0;
+  padding: 0.55rem 0.5rem;
+  background: var(--grafite);
+  color: var(--giz);
+  box-shadow: inset 0 0 0 1px #55575d;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.abas button[aria-pressed="true"] {
+  background: var(--amarelo);
+  color: var(--carvao);
+  box-shadow: none;
+}
+@media (max-width: 560px) {
+  .abas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.titulo-aba {
+  margin: 0;
+  font-size: 1.15rem;
+}
+header #sair {
+  margin: 0 0 0 auto;
+}
+/* dentro das abas, os blocos não precisam do espaço de cima de quando eram uma página só */
+.aba.bloco-pecas,
+.aba.registro {
+  margin-top: 0;
+}
+
+/* Aberta / Fechada: um cartão por loja com as quatro escolhas lado a lado (a escolhida em amarelo) */
+.lista-lojas {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.lista-lojas li {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: var(--grafite);
+  box-shadow: inset 0 0 0 1px #55575d;
+}
+.lista-lojas h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+.lista-lojas .agora {
+  margin: 0 0 0.75rem;
+  color: #c9cace;
+  font-size: 0.9rem;
+}
+.modos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.modos button {
+  margin-top: 0;
+  padding: 0.6rem 0.4rem;
+  background: var(--carvao);
+  color: var(--giz);
+  box-shadow: inset 0 0 0 1px #55575d;
+  font-size: 0.9rem;
+}
+.modos button[aria-pressed="true"] {
+  background: var(--amarelo);
+  color: var(--carvao);
+  box-shadow: none;
+}
+@media (max-width: 560px) {
+  .modos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -33,6 +33,11 @@ export const semReducao = () =>
 
 /** Desce até a seção descontando o cabeçalho fixo (o scroll-padding-top do html cuida disso). */
 export function irPara(id: string) {
+  // o Quem somos é uma página própria: abre pelo endereço (src/components/Historia.tsx)
+  if (id === "quem-somos") {
+    window.location.hash = id;
+    return;
+  }
   const el = document.getElementById(id);
   if (!el) return;
   el.scrollIntoView({ behavior: semReducao() ? "smooth" : "auto", block: "start" });

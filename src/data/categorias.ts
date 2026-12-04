@@ -1,9 +1,8 @@
 /*
-  As nove categorias da loja e o que há dentro de cada uma. O site apresenta a marca: nada de preço
+  As doze categorias da loja e o que há dentro de cada uma. O site apresenta a marca: nada de preço
   nem de estoque. Cada subcategoria tem um desenho em src/components/Desenhos.tsx, com a mesma chave (id).
 */
 export type CategoriaId =
-  | "construcao"
   | "tintas"
   | "porcelanatos"
   | "ferramentas"
@@ -11,7 +10,11 @@ export type CategoriaId =
   | "hidraulico"
   | "iluminacao"
   | "loucas"
-  | "acabamentos";
+  | "acabamentos"
+  | "telhas"
+  | "caixas"
+  | "impermeabilizantes"
+  | "piscina";
 
 export type Sub = {
   id: string;
@@ -31,34 +34,6 @@ export type Categoria = {
 };
 
 export const CATEGORIAS: Categoria[] = [
-  {
-    id: "construcao",
-    nome: "Materiais de construção",
-    curto: "Construção",
-    sinonimos: ["obra", "construcao", "construir"],
-    subs: [
-      {
-        id: "cimento",
-        nome: "Cimento e argamassa",
-        termos: ["saco", "concreto", "reboco", "massa"],
-      },
-      {
-        id: "tijolos",
-        nome: "Tijolos e blocos",
-        termos: ["bloco", "tijolo", "parede", "alvenaria"],
-      },
-      {
-        id: "carrinhos",
-        nome: "Carrinhos de mão",
-        termos: ["carrinho", "carriola"],
-      },
-      {
-        id: "ferragens",
-        nome: "Ferragens e vergalhões",
-        termos: ["ferro", "vergalhao", "aco", "arame"],
-      },
-    ],
-  },
   {
     id: "tintas",
     nome: "Tintas e acessórios",
@@ -84,9 +59,10 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: "porcelanatos",
-    nome: "Porcelanatos e revestimentos",
-    curto: "Porcelanatos",
-    sinonimos: ["porcelanato", "revestimento", "ceramica", "azulejo"],
+    // piso e porcelanato são coisas diferentes (pedido da loja): o nome diz os dois
+    nome: "Pisos, porcelanatos e revestimentos",
+    curto: "Pisos e porcelanatos",
+    sinonimos: ["piso", "porcelanato", "revestimento", "ceramica", "azulejo"],
     subs: [
       {
         id: "porcelanato",
@@ -183,11 +159,6 @@ export const CATEGORIAS: Categoria[] = [
         termos: ["registro", "valvula", "boia"],
       },
       {
-        id: "caixas",
-        nome: "Caixas d’água",
-        termos: ["caixa", "reservatorio", "tanque"],
-      },
-      {
         id: "mangueiras",
         nome: "Mangueiras",
         termos: ["mangueira", "jardim", "esguicho"],
@@ -267,14 +238,77 @@ export const CATEGORIAS: Categoria[] = [
         termos: ["espelho", "redondo"],
       },
       {
-        id: "piscina",
-        nome: "Piscina e lazer",
-        termos: ["piscina", "cloro", "lazer", "boia"],
-      },
-      {
         id: "decoracao",
         nome: "Decoração",
         termos: ["vaso", "quadro", "enfeite", "prateleira"],
+      },
+    ],
+  },
+  {
+    id: "telhas",
+    nome: "Telhas",
+    curto: "Telhas",
+    sinonimos: ["telhado", "cobertura", "goteira"],
+    subs: [
+      {
+        id: "telhas",
+        nome: "Telhas",
+        termos: ["telha", "telhado", "fibrocimento", "ceramica", "colonial", "cumeeira", "calha"],
+      },
+    ],
+  },
+  {
+    id: "caixas",
+    nome: "Caixas d’água",
+    curto: "Caixas d’água",
+    sinonimos: ["caixa dagua", "reservatorio"],
+    subs: [
+      {
+        id: "caixas",
+        nome: "Caixas d’água",
+        termos: ["caixa dagua", "caixa", "reservatorio", "tanque", "boia", "litros"],
+      },
+    ],
+  },
+  {
+    id: "impermeabilizantes",
+    nome: "Impermeabilizantes",
+    curto: "Impermeabilizantes",
+    sinonimos: ["impermeabilizacao", "infiltracao", "umidade", "vazamento", "laje"],
+    subs: [
+      {
+        id: "impermeabilizantes",
+        nome: "Impermeabilizantes",
+        termos: [
+          "impermeabilizante",
+          "impermeabilizacao",
+          "manta",
+          "manta liquida",
+          "asfaltica",
+          "vedacao",
+          "vedacit",
+          "laje",
+          "infiltracao",
+          "goteira",
+        ],
+      },
+    ],
+  },
+  {
+    id: "piscina",
+    nome: "Produtos para piscina",
+    curto: "Piscina",
+    sinonimos: ["piscina", "lazer"],
+    subs: [
+      {
+        id: "cloro",
+        nome: "Cloro e tratamento da água",
+        termos: ["cloro", "algicida", "clarificante", "ph", "barrilha", "tratamento", "agua verde"],
+      },
+      {
+        id: "piscina",
+        nome: "Limpeza e acessórios",
+        termos: ["peneira", "aspirador", "escova", "boia", "filtro", "lazer"],
       },
     ],
   },

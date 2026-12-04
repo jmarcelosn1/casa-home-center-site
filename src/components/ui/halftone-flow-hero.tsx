@@ -68,6 +68,8 @@ export type HalftoneFlowHeroProps = {
   proof?: React.ReactNode;
   /** Vídeo do fundo (mp4) e a imagem do primeiro quadro. */
   videoSrc?: string;
+  /** Vídeo para telas estreitas (até 767 px): o navegador escolhe pelo media da <source>. */
+  videoSrcMobile?: string;
   poster?: string;
   palette?: HalftonePaletteName | HalftonePalette;
   /** Cor dos pontos sobre o vídeo: as cores originais dele ou a paleta (amarelo da marca). */
@@ -85,6 +87,8 @@ export type HalftoneFlowHeroProps = {
   placeholderLabel?: string;
   /** Conteúdo logo abaixo da barra de busca (categorias, resultados). */
   belowSearch?: React.ReactNode;
+  /** Botão extra dentro da barra, antes do "Buscar" (o microfone). */
+  searchAddon?: React.ReactNode;
 };
 
 // #region helpers
@@ -175,7 +179,15 @@ const CSS = [
   "display:flex}",
   ".hfh-video,.hfh-host,.hfh-canvas,.hfh-dim,.hfh-scrim,.hfh-fallback{position:absolute;inset:0;width:100%;height:100%}",
   ".hfh-video{object-fit:cover;display:block}",
+  // o iPhone desenha um botão de play por cima do vídeo parado (Modo Pouca Energia): fica escondido
+  ".hfh-video::-webkit-media-controls,.hfh-video::-webkit-media-controls-start-playback-button,.hfh-video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}",
+  // o iPhone ainda mostra o play em alguns casos: com o vídeo bloqueado ele some e fica a foto da loja
+  // (o pôster) de fundo; no primeiro toque o vídeo começa e volta a aparecer
+  ".hfh-card{background-image:var(--hfh-poster);background-size:cover;background-position:center}",
+  ".hfh-video.hfh-parado{visibility:hidden}",
   ".hfh-dim{background:color-mix(in oklab,var(--hfh-ground) 45%,transparent)}",
+  // TESTE: vídeo puro, sem escurecer, halftone nem degradê por cima
+  ".hfh-dim,.hfh-host,.hfh-scrim,.hfh-fallback{display:none}",
   ".hfh-canvas{display:block;opacity:0;transition:opacity .5s ease}",
   ".hfh-canvas.is-on{opacity:1}",
   ".hfh-fallback{background-image:radial-gradient(circle at center,color-mix(in oklab,var(--hfh-flow) 70%,transparent) 1.3px,transparent 1.6px);background-size:7px 7px;mix-blend-mode:screen;opacity:.35}",
@@ -197,19 +209,17 @@ const CSS = [
   ".hfh-below{position:relative;z-index:2;width:min(1100px,100%);margin-top:14px}",
   // sombra suave atrás das categorias, para os nomes lerem bem sobre o vídeo
   '.hfh-below::before{content:"";position:absolute;z-index:-1;left:-6%;right:-6%;top:-26px;height:110px;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 100%)}',
-  // a barra de busca é de vidro: desfoca e satura o vídeo atrás, com brilho na borda de cima
-  ".hfh-form{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;height:62px;padding:6px 6px 6px 18px;border-radius:18px;color:#fff;",
-  "background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);",
-  "box-shadow:0 24px 50px -22px rgba(0,0,0,.7);transition:box-shadow .3s,background .3s}",
-  '.hfh-form::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 15% -20%,rgba(255,255,255,.28),transparent 55%)}',
-  ".hfh-form:focus-within{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12));box-shadow:0 0 0 3px color-mix(in oklab,var(--hfh-flow) 70%,transparent),0 24px 50px -22px rgba(0,0,0,.7)}",
-  ".hfh-lupa{flex:none;color:rgba(255,255,255,.8)}",
+  // a barra de busca é branca e sólida: lê bem sobre qualquer parte do vídeo
+  ".hfh-form{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;height:62px;padding:6px 6px 6px 18px;border-radius:18px;color:#18181a;",
+  "background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 24px 50px -22px rgba(0,0,0,.75);transition:box-shadow .3s}",
+  ".hfh-form:focus-within{box-shadow:0 0 0 3px color-mix(in oklab,var(--hfh-flow) 80%,transparent),0 24px 50px -22px rgba(0,0,0,.75)}",
+  ".hfh-lupa{flex:none;color:#5c5d61}",
   ".hfh-field{position:relative;flex:1;min-width:0;height:100%}",
-  ".hfh-input{position:absolute;inset:0;width:100%;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:17px;padding:0 4px;caret-color:var(--hfh-flow)}",
+  ".hfh-input{position:absolute;inset:0;width:100%;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:17px;padding:0 4px;caret-color:#18181a}",
   ".hfh-input::-webkit-search-cancel-button{display:none}",
-  ".hfh-ph{position:absolute;inset:0;display:flex;align-items:center;padding:0 4px;font-size:17px;color:rgba(255,255,255,.72);pointer-events:none;white-space:nowrap;overflow:hidden}",
-  ".hfh-ph b{font-weight:600;color:#fff;margin-right:.35em}",
-  ".hfh-caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:var(--hfh-flow);animation:hfh-blink 1s steps(1) infinite}",
+  ".hfh-ph{position:absolute;inset:0;display:flex;align-items:center;padding:0 4px;font-size:17px;color:#6b6c70;pointer-events:none;white-space:nowrap;overflow:hidden}",
+  ".hfh-ph b{font-weight:650;color:#18181a;margin-right:.35em}",
+  ".hfh-caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:#18181a;animation:hfh-blink 1s steps(1) infinite}",
   ".hfh-go{flex:none;display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 22px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-size:15px;font-weight:750;letter-spacing:.01em;",
   "color:#141416;background:linear-gradient(180deg,rgba(255,232,110,.95),rgba(255,206,0,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.1),0 6px 18px -8px rgba(255,212,4,.7);backdrop-filter:blur(12px) saturate(1.6);-webkit-backdrop-filter:blur(12px) saturate(1.6);transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .2s}",
   ".hfh-go:hover{filter:brightness(1.05)}",
@@ -303,6 +313,7 @@ export default function HalftoneFlowHero({
   actions,
   proof,
   videoSrc,
+  videoSrcMobile,
   poster,
   palette = "casa",
   videoColors = "original",
@@ -314,6 +325,7 @@ export default function HalftoneFlowHero({
   onValueChange,
   placeholderLabel = "Procure:",
   belowSearch,
+  searchAddon,
 }: HalftoneFlowHeroProps) {
   const root = React.useRef<HTMLElement | null>(null);
   const host = React.useRef<HTMLDivElement | null>(null);
@@ -365,6 +377,32 @@ export default function HalftoneFlowHero({
     const vid = video.current;
     if (!el || !holder) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    /*
+      O vídeo roda também na economia de bateria. No Android ela liga o "menos movimento" (que antes
+      pausava o vídeo); no iPhone o Modo Pouca Energia bloqueia o play automático, e aí o vídeo começa
+      no primeiro toque da pessoa na tela.
+    */
+    const GESTOS = ["pointerdown", "touchend", "click", "keydown"] as const;
+    const noToque = () => {
+      if (vid?.paused && !document.hidden) vid.play().catch(() => {});
+    };
+    // vídeo rodando: aparece; bloqueado pelo aparelho: some (e com ele o botão de play do iPhone)
+    const mostrarVideo = () => vid?.classList.remove("hfh-parado");
+    vid?.addEventListener("playing", mostrarVideo);
+    let esperandoToque = false;
+    const tocar = () => {
+      if (!vid?.paused) return;
+      vid.play().catch(() => {
+        vid.classList.add("hfh-parado");
+        if (esperandoToque) return;
+        esperandoToque = true;
+        for (const g of GESTOS) document.addEventListener(g, noToque, { once: true, passive: true });
+      });
+    };
+    const soltarToque = () => {
+      for (const g of GESTOS) document.removeEventListener(g, noToque);
+      vid?.removeEventListener("playing", mostrarVideo);
+    };
     // Um canvas novo por montagem: um contexto perdido na desmontagem não volta (StrictMode remonta).
     const cv = document.createElement("canvas");
     cv.className = "hfh-canvas";
@@ -377,8 +415,8 @@ export default function HalftoneFlowHero({
       cv.remove();
       setFailed(true);
       setReady(true);
-      if (vid && !reduce.matches) vid.play().catch(() => {});
-      return;
+      tocar();
+      return soltarToque;
     }
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
@@ -513,9 +551,10 @@ export default function HalftoneFlowHero({
     const sync = () => {
       const want = onScreen && !document.hidden;
       const animate = want && !reduce.matches;
+      // o vídeo segue a tela (aparece e some), não o "menos movimento": só a retícula para
       if (vid) {
-        if (animate && vid.paused) vid.play().catch(() => {});
-        else if (!animate && !vid.paused) vid.pause();
+        if (want) tocar();
+        else if (!vid.paused) vid.pause();
       }
       if (animate && !running) {
         running = true;
@@ -580,6 +619,7 @@ export default function HalftoneFlowHero({
     setReady(true);
 
     return () => {
+      soltarToque();
       running = false;
       cancelAnimationFrame(raf);
       window.clearTimeout(fallbackTimer);
@@ -658,11 +698,20 @@ export default function HalftoneFlowHero({
       }
     >
       <style>{CSS}</style>
-      <div className="hfh-card" style={{ minHeight }}>
+      <div
+        className="hfh-card"
+        style={
+          {
+            minHeight,
+            "--hfh-poster": poster ? `url(${poster})` : undefined,
+          } as React.CSSProperties
+        }
+      >
         {videoSrc ? (
           <video
             ref={video}
             className="hfh-video"
+            autoPlay
             muted
             loop
             playsInline
@@ -671,6 +720,9 @@ export default function HalftoneFlowHero({
             aria-hidden="true"
             tabIndex={-1}
           >
+            {videoSrcMobile ? (
+              <source src={videoSrcMobile} media="(max-width: 767px)" type="video/mp4" />
+            ) : null}
             <source src={videoSrc} type="video/mp4" />
           </video>
         ) : null}
@@ -760,6 +812,7 @@ export default function HalftoneFlowHero({
                   </span>
                 ) : null}
               </label>
+              {searchAddon}
               <button type="submit" className="hfh-go">
                 <span>{searchLabel}</span>
               </button>

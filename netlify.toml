@@ -1,0 +1,22 @@
+# Netlify: o site (dist, gerado por npm run build) e as funções do painel e do estoque
+# (netlify/functions; o que elas dividem fica em netlify/lib). Os dados ficam no Netlify Blobs.
+# A senha do painel é a variável ADMIN_SENHA (Site configuration → Environment variables).
+# Prévia sem mexer no site oficial: npx netlify-cli deploy (sem --prod) dá um link de rascunho.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# teste no PC: npx netlify-cli dev (serve o dist já gerado, com as funções e um Blobs local)
+[dev]
+  framework = "#static"
+  publish = "dist"
+  port = 8888
+  autoLaunch = false

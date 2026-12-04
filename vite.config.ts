@@ -13,7 +13,8 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 function politica(env: Record<string, string>) {
   const script = ["'self'"];
   const connect = ["'self'"];
-  const img = ["'self'", "data:"];
+  // blob: é a foto que a pessoa escolhe no "Achar cor pela foto" (fica só no aparelho dela)
+  const img = ["'self'", "data:", "blob:"];
   if (env.VITE_GA_ID) {
     script.push("https://www.googletagmanager.com");
     connect.push("https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com");

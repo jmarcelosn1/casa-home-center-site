@@ -26,6 +26,16 @@
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
     },
     {
+      "includes": ["src/components/ui/sterling-gate-kinetic-navigation.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": { "noSvgWithoutTitle": "off" },
+          "complexity": { "noUselessFragments": "off" },
+          "correctness": { "useExhaustiveDependencies": "off" }
+        }
+      }
+    },
+    {
       "includes": ["src/components/ui/halftone-flow-hero.tsx"],
       "linter": {
         "rules": {

@@ -9,3 +9,11 @@ fontes
 # configuração local da máquina
 .npmrc
 .claude/
+.dev.vars
+.wrangler
+
+# Netlify (pasta local do netlify-cli: link do site e o Blobs de teste)
+.netlify
+
+# private business proposal
+proposta-ia/

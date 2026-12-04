@@ -1,0 +1,11 @@
+# Cloudflare Pages: o site estático (dist) e a função de estoque (functions/api/estoque.js).
+# Publicar a prévia: npm run build && npx wrangler pages deploy dist --project-name casa-home-center --branch previa
+name = "casa-home-center"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+# a lista de pisos em estoque, marcada no painel /admin
+[[kv_namespaces]]
+binding = "ESTOQUE"
+id = "154ef218e4b04cee90956ba4b568f4d1"
+

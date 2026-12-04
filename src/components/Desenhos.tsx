@@ -38,93 +38,6 @@ const sombra = (cx = 200, rx = 130) => (
 const fonte = { fontFamily: "'Archivo Variable', Archivo, sans-serif", fontWeight: 800 } as const;
 
 const DESENHOS: Record<string, { fundo: string; arte: ReactNode }> = {
-  // ---------- materiais de construção ----------
-  cimento: {
-    fundo: "#efe6d8",
-    arte: (
-      <>
-        {sombra(205, 135)}
-        <rect x="88" y="118" width="150" height="132" rx="20" fill="#cfc8bb" />
-        <path d="M100 124 Q163 104 226 124" stroke="#b7afa1" strokeWidth="4" fill="none" />
-        <rect x="160" y="138" width="160" height="118" rx="20" fill="#ddd6c9" />
-        <path d="M172 144 Q240 124 308 144" stroke="#c4bcae" strokeWidth="4" fill="none" />
-        <rect x="160" y="178" width="160" height="36" fill={C.amarelo} />
-        <text x="240" y="203" textAnchor="middle" fontSize="17" fill={C.carvao} style={fonte}>
-          CIMENTO
-        </text>
-        <path d="M58 252 L118 226 L128 250 L66 262 Z" fill={C.cromo} />
-        <line x1="118" y1="236" x2="96" y2="206" stroke={C.madeira} strokeWidth="10" strokeLinecap="round" />
-      </>
-    ),
-  },
-  tijolos: {
-    fundo: "#f1e7dc",
-    arte: (
-      <>
-        {sombra(190, 150)}
-        {[
-          [62, 222],
-          [132, 222],
-          [202, 222],
-          [97, 190],
-          [167, 190],
-          [132, 158],
-        ].map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <rect x={x} y={y} width="66" height="30" rx="3" fill={C.tijolo} />
-            <rect x={x} y={y} width="66" height="7" rx="3" fill="#d88358" />
-          </g>
-        ))}
-        <rect x="282" y="184" width="86" height="68" rx="4" fill={C.cinza} />
-        <rect x="282" y="184" width="86" height="10" rx="4" fill="#cdc8be" />
-        <rect x="294" y="204" width="26" height="36" rx="3" fill={C.cinzaEsc} />
-        <rect x="330" y="204" width="26" height="36" rx="3" fill={C.cinzaEsc} />
-      </>
-    ),
-  },
-  carrinhos: {
-    fundo: "#e9eef0",
-    arte: (
-      <>
-        {sombra(200, 150)}
-        <line x1="128" y1="200" x2="40" y2="168" stroke={C.carvao} strokeWidth="8" strokeLinecap="round" />
-        <line x1="146" y1="206" x2="138" y2="252" stroke={C.carvao} strokeWidth="8" strokeLinecap="round" />
-        <line x1="150" y1="204" x2="300" y2="236" stroke={C.carvao} strokeWidth="8" strokeLinecap="round" />
-        <rect x="30" y="160" width="26" height="12" rx="6" fill={C.preto} transform="rotate(20 43 166)" />
-        <path d="M92 142 L312 142 L280 206 L136 206 Z" fill={C.amarelo} />
-        <rect x="86" y="134" width="232" height="14" rx="7" fill={C.amareloEsc} />
-        <circle cx="300" cy="234" r="27" fill={C.preto} />
-        <circle cx="300" cy="234" r="10" fill={C.cromoEsc} />
-      </>
-    ),
-  },
-  ferragens: {
-    fundo: "#ece6df",
-    arte: (
-      <>
-        {sombra(200, 150)}
-        <g transform="rotate(-10 200 180)">
-          {[150, 164, 178, 192, 206].map((y, i) => (
-            <g key={y}>
-              <rect x={50 + (i % 2) * 12} y={y} width="290" height="11" rx="5.5" fill="#8a4b2a" />
-              <line
-                x1={56 + (i % 2) * 12}
-                y1={y + 5.5}
-                x2={334 + (i % 2) * 12}
-                y2={y + 5.5}
-                stroke="#6b3820"
-                strokeWidth="11"
-                strokeDasharray="3 9"
-              />
-            </g>
-          ))}
-          <rect x="120" y="144" width="10" height="80" rx="4" fill={C.cromoEsc} />
-          <rect x="262" y="144" width="10" height="80" rx="4" fill={C.cromoEsc} />
-        </g>
-      </>
-    ),
-  },
-
   // ---------- tintas ----------
   tintas: {
     fundo: "#eef0f5",
@@ -878,6 +791,102 @@ const DESENHOS: Record<string, { fundo: string; arte: ReactNode }> = {
         <circle cx="200" cy="160" r="78" fill="url(#d-esp)" />
         <path d="M150 196 L226 104" stroke="#fff" strokeWidth="14" opacity="0.45" strokeLinecap="round" />
         <path d="M176 216 L240 140" stroke="#fff" strokeWidth="6" opacity="0.35" strokeLinecap="round" />
+      </>
+    ),
+  },
+  // ---------- telhas e impermeabilizantes (o desenho das caixas d'água fica lá na hidráulica) ----------
+  telhas: {
+    fundo: "#f3e9df",
+    arte: (
+      <>
+        {sombra(200, 150)}
+        {/* um telhado de telhas coloniais: fileiras de canais, a de baixo por cima da de cima */}
+        <polygon points="40,250 360,250 330,96 70,96" fill={C.tijoloEsc} />
+        {[96, 134, 172, 210].map((y, fila) => (
+          <g key={y}>
+            {Array.from({ length: 9 }, (_, i) => {
+              const recuo = (250 - y) * 0.19;
+              const x0 = 40 + recuo * 1.0 + (fila % 2 ? 14 : 0);
+              const larg = (320 - recuo * 2) / 9;
+              const x = x0 + i * larg;
+              return (
+                <g key={x}>
+                  <path
+                    d={`M${x} ${y + 40} L${x} ${y + 8} Q${x + larg / 2} ${y - 6} ${x + larg} ${y + 8} L${x + larg} ${y + 40} Z`}
+                    fill={C.tijolo}
+                  />
+                  <path
+                    d={`M${x + 5} ${y + 12} Q${x + larg / 2} ${y + 1} ${x + larg - 5} ${y + 12}`}
+                    stroke="#d98a63"
+                    strokeWidth="4"
+                    fill="none"
+                  />
+                </g>
+              );
+            })}
+          </g>
+        ))}
+        {/* a cumeeira no alto */}
+        <rect x="66" y="84" width="268" height="18" rx="9" fill={C.tijoloEsc} />
+        <rect x="74" y="86" width="252" height="5" rx="2.5" fill="#d98a63" />
+      </>
+    ),
+  },
+  impermeabilizantes: {
+    fundo: "#e8eef2",
+    arte: (
+      <>
+        {sombra(200, 160)}
+        {/* o balde do impermeabilizante (manta líquida) */}
+        <path d="M70 120 L190 120 L180 252 L80 252 Z" fill={C.cinza} />
+        <ellipse cx="130" cy="120" rx="60" ry="12" fill={C.brancoSom} />
+        <rect x="76" y="150" width="108" height="64" fill={C.azul} />
+        <rect x="76" y="150" width="108" height="10" fill={C.amarelo} />
+        <path d="M112 176 Q130 150 148 176 Q148 196 130 198 Q112 196 112 176 Z" fill={C.azulClaro} />
+        <path d="M82 116 Q130 70 178 116" stroke={C.cinzaEsc} strokeWidth="5" fill="none" />
+        {/* o rolo de manta asfáltica */}
+        <rect x="214" y="196" width="150" height="56" rx="6" fill={C.preto} />
+        <ellipse cx="364" cy="224" rx="14" ry="28" fill="#3a3a3e" />
+        <ellipse cx="364" cy="224" rx="6" ry="12" fill={C.cinzaEsc} />
+        <rect x="222" y="204" width="134" height="6" rx="3" fill="#3a3a3e" />
+        {/* a gota que não passa */}
+        <path d="M282 92 Q300 120 300 136 A18 18 0 0 1 264 136 Q264 120 282 92 Z" fill={C.azulClaro} />
+        <rect x="246" y="160" width="74" height="10" rx="5" fill={C.amarelo} />
+      </>
+    ),
+  },
+
+  // ---------- produtos para piscina ----------
+  cloro: {
+    fundo: "#e3f0f4",
+    arte: (
+      <>
+        {sombra(200, 160)}
+        {/* a água da piscina atrás */}
+        <rect x="0" y="198" width="400" height="56" fill={C.azulClaro} opacity="0.55" />
+        <path
+          d="M20 214 Q40 206 60 214 T100 214 M300 222 Q320 214 340 222 T380 222"
+          stroke="#fff"
+          strokeWidth="3"
+          fill="none"
+          opacity="0.8"
+        />
+        {/* o balde de cloro */}
+        <path d="M96 106 L226 106 L214 250 L108 250 Z" fill={C.branco} />
+        <rect x="90" y="92" width="142" height="22" rx="6" fill={C.azul} />
+        <rect x="102" y="140" width="118" height="70" fill="#2a9db8" />
+        <rect x="102" y="140" width="118" height="10" fill={C.amarelo} />
+        <text x="161" y="190" textAnchor="middle" fontSize="26" fill="#fff" style={fonte}>
+          CLORO
+        </text>
+        {/* o frasco do tratamento (algicida) e o medidor de pH */}
+        <rect x="250" y="150" width="56" height="100" rx="10" fill={C.verde} />
+        <rect x="264" y="130" width="28" height="22" rx="4" fill={C.verdeEsc} />
+        <rect x="256" y="182" width="44" height="30" fill={C.branco} opacity="0.85" />
+        <rect x="322" y="192" width="34" height="58" rx="6" fill={C.branco} />
+        <rect x="328" y="200" width="22" height="8" rx="2" fill="#f2c94c" />
+        <rect x="328" y="212" width="22" height="8" rx="2" fill="#e9765e" />
+        <rect x="328" y="224" width="22" height="8" rx="2" fill="#b05bd6" />
       </>
     ),
   },

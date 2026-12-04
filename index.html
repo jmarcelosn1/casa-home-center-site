@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- a abertura (components/ui/woodpeck-hero-landing-animation.tsx) aparece uma vez por visita: este script, antes do corpo, evita que ela pisque de novo -->
+    <script src="/intro.js"></script>
     <!-- csp -->
     <title>Casa Home Center | Material de construção em Miranda do Norte e Itapecuru-Mirim</title>
     <meta
@@ -15,9 +17,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- a primeira pintura do início é o primeiro quadro do vídeo -->
-    <link rel="preload" as="image" href="/video/loja-poster.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/video/loja-poster-1280.webp" fetchpriority="high" />
 
-    <!-- Quando o domínio estiver definido: canonical, og:url e og:image com endereço completo. -->
+    <!-- Imagem do link compartilhado (WhatsApp etc.): a logo. Endereço completo; trocar pelo domínio quando ele for ligado. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Casa Home Center" />
@@ -26,7 +28,7 @@
       property="og:description"
       content="Material de construção, tintas, pisos, louças, elétrica e iluminação em Miranda do Norte e Itapecuru-Mirim. Peça seu orçamento pelo WhatsApp."
     />
-    <meta property="og:image" content="/img/og-casa.jpg" />
+    <meta property="og:image" content="https://a-casa-home-center.netlify.app/img/og-logo.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -39,7 +41,7 @@
         "name": "Casa Home Center",
         "slogan": "Ajudando a construir seu sonho.",
         "logo": "/icon-512.png",
-        "image": "/img/og-casa.jpg",
+        "image": "/img/og-logo.jpg",
         "telephone": "+55 98 98120-0074",
         "sameAs": ["https://www.instagram.com/acasahomecenter/"],
         "department": [
@@ -49,10 +51,26 @@
             "telephone": "+55 98 98120-0074",
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "Av. do Comércio, 236 - Centro",
               "addressLocality": "Miranda do Norte",
               "addressRegion": "MA",
+              "postalCode": "65495-000",
               "addressCountry": "BR"
-            }
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "07:00",
+                "closes": "18:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "12:00"
+              }
+            ]
           },
           {
             "@type": "HomeAndConstructionBusiness",
@@ -60,10 +78,27 @@
             "telephone": "+55 98 98120-0074",
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "Rua Professor Antônio Olívio Rodrigues",
               "addressLocality": "Itapecuru-Mirim",
               "addressRegion": "MA",
+              "postalCode": "65485-000",
               "addressCountry": "BR"
-            }
+            },
+            "geo": { "@type": "GeoCoordinates", "latitude": -3.4035442, "longitude": -44.3541892 },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:00",
+                "closes": "18:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:00",
+                "closes": "12:00"
+              }
+            ]
           }
         ]
       }
